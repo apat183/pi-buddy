@@ -69,7 +69,9 @@ export function isStaticState(state: BuddyState): boolean {
 
 /** Map a tool name to the buddy state it should show while running. */
 export function stateForTool(toolName: string): BuddyState {
-	const name = toolName.toLowerCase();
+	// Separators become spaces so word boundaries work on snake_case and
+	// dotted tool names: `read_symbol` and `lens.read` both count as reads.
+	const name = toolName.toLowerCase().replace(/[^a-z0-9]+/g, " ");
 	if (/write|edit|replace|patch/.test(name)) return "writing";
 	if (/\bread\b/.test(name)) return "reading";
 	if (/grep|find|search|glob|lens|navigation/.test(name)) return "searching";
