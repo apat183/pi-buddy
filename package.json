@@ -1,0 +1,58 @@
+{
+	"name": "@apat183/pi-buddy",
+	"version": "0.1.0",
+	"description": "An animated π mascot for pi — a launch header, a live state widget beside your editor, and a custom spinner. Configurable placement and alignment.",
+	"type": "module",
+	"keywords": [
+		"pi-package",
+		"pi",
+		"pi-extension",
+		"pi-coding-agent",
+		"coding-agent",
+		"tui",
+		"widget",
+		"header",
+		"mascot",
+		"ascii"
+	],
+	"license": "MIT",
+	"author": "Anand <apat183@gmail.com>",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/apat183/pi-buddy.git"
+	},
+	"bugs": {
+		"url": "https://github.com/apat183/pi-buddy/issues"
+	},
+	"homepage": "https://github.com/apat183/pi-buddy#readme",
+	"engines": {
+		"node": ">=22"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"files": [
+		"index.ts",
+		"src",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md"
+	],
+	"pi": {
+		"extensions": [
+			"./index.ts"
+		],
+		"image": "https://raw.githubusercontent.com/apat183/pi-buddy/main/media/demo.gif"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit",
+		"test": "node --test tests/*.test.ts",
+		"check": "npm run typecheck && npm test",
+		"dev:on": "pi remove npm:@apat183/pi-buddy || true; pi install \"$PWD\"",
+		"dev:off": "pi remove \"$PWD\" || true; pi install npm:@apat183/pi-buddy"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": "*",
+		"@earendil-works/pi-tui": "*"
+	}
+}
