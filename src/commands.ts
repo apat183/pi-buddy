@@ -60,6 +60,81 @@ function onOff(value: string | undefined): boolean | undefined {
 	return undefined;
 }
 
+type CommandParser = (value: string | undefined) => Outcome;
+
+function parseAlign(value: string | undefined): Outcome {
+	if (value !== "left" && value !== "right")
+		return { kind: "usage", message: "Usage: /buddy align left|right" };
+	return {
+		kind: "patch",
+		patch: { align: value },
+		message: `Buddy aligned ${value}.`,
+	};
+}
+
+function parsePlacement(value: string | undefined): Outcome {
+	if (value !== "above" && value !== "below")
+		return { kind: "usage", message: "Usage: /buddy place above|below" };
+	return {
+		kind: "patch",
+		patch: {
+			placement: value === "above" ? "aboveEditor" : "belowEditor",
+		},
+		message: `Buddy moved ${value} the editor.`,
+	};
+}
+
+function parseHeader(value: string | undefined): Outcome {
+	const enabled = onOff(value);
+	if (enabled === undefined)
+		return { kind: "usage", message: "Usage: /buddy header on|off" };
+	return {
+		kind: "patch",
+		patch: { header: enabled },
+		message: enabled ? "Launch header enabled." : "Launch header disabled.",
+	};
+}
+
+function parseSpinner(value: string | undefined): Outcome {
+	const enabled = onOff(value);
+	if (enabled === undefined)
+		return { kind: "usage", message: "Usage: /buddy spinner on|off" };
+	return {
+		kind: "patch",
+		patch: { spinner: enabled },
+		message: enabled ? "Custom spinner enabled." : "Custom spinner restored.",
+	};
+}
+
+const COMMAND_PARSERS: Readonly<Record<string, CommandParser>> = {
+	config: () => ({ kind: "config" }),
+	settings: () => ({ kind: "config" }),
+	show: () => ({ kind: "show" }),
+	status: () => ({ kind: "show" }),
+	reset: () => ({ kind: "reset" }),
+	on: () => ({
+		kind: "patch",
+		patch: { enabled: true },
+		message: "Pi buddy is back.",
+	}),
+	off: () => ({
+		kind: "patch",
+		patch: { enabled: false },
+		message: "Pi buddy is taking a nap.",
+	}),
+	align: parseAlign,
+	place: parsePlacement,
+	placement: parsePlacement,
+	header: parseHeader,
+	// Backwards-compatible alias from the pre-config command set.
+	"header-reset": () => ({
+		kind: "patch",
+		patch: { header: false },
+		message: "Launch header disabled.",
+	}),
+	spinner: parseSpinner,
+};
+
 /**
  * Pure parser for `/buddy …` arguments. Kept free of UI so it can be tested
  * without an ExtensionContext.
@@ -67,78 +142,11 @@ function onOff(value: string | undefined): boolean | undefined {
 export function parseCommand(args: string): Outcome {
 	const [verb, value] = args.trim().toLowerCase().split(/\s+/);
 	if (!verb) return { kind: "show" };
-
-	switch (verb) {
-		case "config":
-		case "settings":
-			return { kind: "config" };
-		case "show":
-		case "status":
-			return { kind: "show" };
-		case "reset":
-			return { kind: "reset" };
-		case "on":
-			return {
-				kind: "patch",
-				patch: { enabled: true },
-				message: "Pi buddy is back.",
-			};
-		case "off":
-			return {
-				kind: "patch",
-				patch: { enabled: false },
-				message: "Pi buddy is taking a nap.",
-			};
-		case "align": {
-			if (value !== "left" && value !== "right")
-				return { kind: "usage", message: "Usage: /buddy align left|right" };
-			return {
-				kind: "patch",
-				patch: { align: value },
-				message: `Buddy aligned ${value}.`,
-			};
-		}
-		case "place":
-		case "placement": {
-			if (value !== "above" && value !== "below")
-				return { kind: "usage", message: "Usage: /buddy place above|below" };
-			const placement = value === "above" ? "aboveEditor" : "belowEditor";
-			return {
-				kind: "patch",
-				patch: { placement },
-				message: `Buddy moved ${value} the editor.`,
-			};
-		}
-		case "header": {
-			const on = onOff(value);
-			if (on === undefined)
-				return { kind: "usage", message: "Usage: /buddy header on|off" };
-			return {
-				kind: "patch",
-				patch: { header: on },
-				message: on ? "Launch header enabled." : "Launch header disabled.",
-			};
-		}
-		// Backwards-compatible alias from the pre-config command set.
-		case "header-reset":
-			return {
-				kind: "patch",
-				patch: { header: false },
-				message: "Launch header disabled.",
-			};
-		case "spinner": {
-			const on = onOff(value);
-			if (on === undefined)
-				return { kind: "usage", message: "Usage: /buddy spinner on|off" };
-			return {
-				kind: "patch",
-				patch: { spinner: on },
-				message: on ? "Custom spinner enabled." : "Custom spinner restored.",
-			};
-		}
-		default:
-			return { kind: "usage", message: `Unknown option "${verb}".` };
-	}
+	const parser = COMMAND_PARSERS[verb];
+	return parser?.(value) ?? {
+		kind: "usage",
+		message: `Unknown option "${verb}".`,
+	};
 }
 
 const PICKER_DONE = "Done";
@@ -231,6 +239,10 @@ export async function handleCommand(
 				error ? "error" : "info",
 			);
 			return;
+		}
+		default: {
+			const exhaustive: never = outcome;
+			return exhaustive;
 		}
 	}
 }

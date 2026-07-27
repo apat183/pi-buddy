@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
 	faceLines,
-	isStaticState,
 	LABEL_ROW,
 	STATE_STYLE,
 	stateForTool,
+	STATIC_STATES,
 } from "../src/state.ts";
 
 test("maps write-ish tools to the writing state", () => {
@@ -35,11 +35,9 @@ test("write wins over read for tools whose name contains both", () => {
 });
 
 test("only idle, done and error hold still", () => {
-	assert.equal(isStaticState("idle"), true);
-	assert.equal(isStaticState("done"), true);
-	assert.equal(isStaticState("error"), true);
-	assert.equal(isStaticState("thinking"), false);
-	assert.equal(isStaticState("writing"), false);
+	assert.deepEqual(STATIC_STATES, ["idle", "done", "error"]);
+	assert.equal(STATIC_STATES.includes("thinking"), false);
+	assert.equal(STATIC_STATES.includes("writing"), false);
 });
 
 test("every state has a label and at least one eye frame", () => {

@@ -63,10 +63,6 @@ export const STATE_STYLE: Record<BuddyState, StateStyle> = {
 /** States that hold still instead of animating. */
 export const STATIC_STATES: readonly BuddyState[] = ["idle", "done", "error"];
 
-export function isStaticState(state: BuddyState): boolean {
-	return STATIC_STATES.includes(state);
-}
-
 /** Map a tool name to the buddy state it should show while running. */
 export function stateForTool(toolName: string): BuddyState {
 	// Separators become spaces so word boundaries work on snake_case and

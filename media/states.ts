@@ -34,7 +34,13 @@ const PALETTE = {
 	thinkingXhigh: "#b48ead",
 };
 
-const SCRIPT: Array<{ state: BuddyState; align: BuddyAlign; frames: number }> = [
+interface DemoStep {
+	state: BuddyState;
+	align: BuddyAlign;
+	frames: number;
+}
+
+const SCRIPT: DemoStep[] = [
 	{ state: "idle", align: "right", frames: 4 },
 	{ state: "thinking", align: "right", frames: 8 },
 	{ state: "reading", align: "right", frames: 6 },
@@ -48,6 +54,11 @@ const SCRIPT: Array<{ state: BuddyState; align: BuddyAlign; frames: number }> = 
 ];
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function applyStep(widget: BuddyWidget, step: DemoStep): void {
+	widget.setAlign(step.align);
+	widget.setState(step.state);
+}
 
 async function main(): Promise<void> {
 	const theme = new Theme(
@@ -64,8 +75,7 @@ async function main(): Promise<void> {
 	try {
 		let firstFrame = true;
 		for (const step of SCRIPT) {
-			widget.setAlign(step.align);
-			widget.setState(step.state);
+			applyStep(widget, step);
 			for (let frame = 0; frame < step.frames; frame += 1) {
 				if (!firstFrame) process.stdout.write("\x1b[3A");
 				firstFrame = false;
