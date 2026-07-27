@@ -30,11 +30,21 @@ const COMPLETIONS: AutocompleteItem[] = [
 	{ value: "reset", label: "reset", description: "restore defaults" },
 ];
 
-/** Argument completions for `/buddy `. */
-export function completeCommand(prefix: string): AutocompleteItem[] {
+/**
+ * Argument completions for `/buddy `.
+ *
+ * Returns null once the argument is already a complete option. While the
+ * suggestion popup is open pi's editor treats Enter as "accept the
+ * suggestion", so leaving it open on an exact match swallows the keypress
+ * that was meant to run the command.
+ */
+export function completeCommand(prefix: string): AutocompleteItem[] | null {
 	const needle = prefix.trim().toLowerCase();
 	if (!needle) return COMPLETIONS;
-	return COMPLETIONS.filter((item) => item.value.startsWith(needle));
+	const matches = COMPLETIONS.filter(
+		(item) => item.value.startsWith(needle) && item.value !== needle,
+	);
+	return matches.length > 0 ? matches : null;
 }
 
 type Outcome =
