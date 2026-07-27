@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-07-27
+
+### Changed
+
+- Re-recorded the gallery demo against the published npm package and documented
+  the verified install → update release loop.
+
 ## [0.1.0] - 2026-07-27
 
 First public release.
@@ -28,5 +35,6 @@ First public release.
 - Disabling the buddy or shutting down the session left the custom header
   installed, so the extension could not be fully turned off.
 
-[Unreleased]: https://github.com/apat183/pi-buddy/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/apat183/pi-buddy/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/apat183/pi-buddy/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/apat183/pi-buddy/releases/tag/v0.1.0
