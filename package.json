@@ -3,18 +3,7 @@
 	"version": "0.1.1",
 	"description": "An animated π mascot for pi — a launch header, a live state widget beside your editor, and a custom spinner. Configurable placement and alignment.",
 	"type": "module",
-	"keywords": [
-		"pi-package",
-		"pi",
-		"pi-extension",
-		"pi-coding-agent",
-		"coding-agent",
-		"tui",
-		"widget",
-		"header",
-		"mascot",
-		"ascii"
-	],
+	"keywords": ["pi-package"],
 	"license": "MIT",
 	"author": "Anand <apat183@gmail.com>",
 	"repository": {

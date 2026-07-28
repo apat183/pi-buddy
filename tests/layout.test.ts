@@ -55,7 +55,9 @@ test("the face column is identical on all three rows", () => {
 				label: "running command",
 				align,
 				width,
-			}).lines.map((line) => visibleWidth(line.indent) + visibleWidth(line.before));
+			}).lines.map(
+				(line) => visibleWidth(line.indent) + visibleWidth(line.before),
+			);
 			assert.equal(new Set(columns).size, 1, `${align} @ ${width}: ${columns}`);
 		}
 	}
@@ -63,24 +65,42 @@ test("the face column is identical on all three rows", () => {
 
 test("the label is dropped, not the face, when the terminal is too narrow", () => {
 	const width = FACE_WIDTH + LABEL_GAP + 3; // room for the face but not the label
-	const layout = layoutBuddy({ face: FACE, label: "thinking", align: "right", width });
+	const layout = layoutBuddy({
+		face: FACE,
+		label: "thinking",
+		align: "right",
+		width,
+	});
 	assert.equal(layout.labelShown, false);
 	const lines = plainLines(layout);
 	lines.forEach((line, index) => {
-		assert.ok(line.endsWith(FACE[index] ?? ""), `face row ${index} intact: "${line}"`);
+		assert.ok(
+			line.endsWith(FACE[index] ?? ""),
+			`face row ${index} intact: "${line}"`,
+		);
 		assert.ok(visibleWidth(line) <= width, `"${line}" fits in ${width}`);
 	});
 });
 
 test("the label survives at exactly the width it needs", () => {
 	const width = FACE_WIDTH + LABEL_GAP + visibleWidth("thinking");
-	const layout = layoutBuddy({ face: FACE, label: "thinking", align: "right", width });
+	const layout = layoutBuddy({
+		face: FACE,
+		label: "thinking",
+		align: "right",
+		width,
+	});
 	assert.equal(layout.labelShown, true);
 	assert.equal(visibleWidth(plainLines(layout)[1] ?? ""), width);
 });
 
 test("an empty label is simply omitted", () => {
-	const layout = layoutBuddy({ face: FACE, label: "   ", align: "left", width: 40 });
+	const layout = layoutBuddy({
+		face: FACE,
+		label: "   ",
+		align: "left",
+		width: 40,
+	});
 	assert.equal(layout.labelShown, false);
 	assert.deepEqual(plainLines(layout), [...FACE]);
 });

@@ -1,8 +1,17 @@
 import type { Theme } from "@earendil-works/pi-coding-agent";
-import { type Component, truncateToWidth, type TUI } from "@earendil-works/pi-tui";
+import {
+	type Component,
+	truncateToWidth,
+	type TUI,
+} from "@earendil-works/pi-tui";
 import type { BuddyAlign } from "./config.ts";
 import { layoutBuddy } from "./layout.ts";
-import { type BuddyState, faceLines, STATE_STYLE, STATIC_STATES } from "./state.ts";
+import {
+	type BuddyState,
+	faceLines,
+	STATE_STYLE,
+	STATIC_STATES,
+} from "./state.ts";
 
 const FRAME_MS = 180;
 

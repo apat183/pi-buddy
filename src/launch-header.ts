@@ -58,7 +58,8 @@ export class LaunchHeader implements Component {
 		const innerWidth = Math.min(MAX_INNER_WIDTH, width - 2);
 		const border = (text: string) => this.theme.fg("borderMuted", text);
 		const accentToken =
-			ACCENT_CYCLE[Math.floor(this.frame / 2) % ACCENT_CYCLE.length] ?? "accent";
+			ACCENT_CYCLE[Math.floor(this.frame / 2) % ACCENT_CYCLE.length] ??
+			"accent";
 		const mascot = (text: string) => this.theme.fg(accentToken, text);
 		const eyes =
 			this.frame < TOTAL_FRAMES && this.frame % 6 === 4 ? "— —" : "• •";

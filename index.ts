@@ -24,7 +24,8 @@ export default function piBuddyExtension(pi: ExtensionAPI) {
 	pi.on("session_shutdown", (_event, ctx) => controller.shutdown(ctx));
 
 	pi.registerCommand("buddy", {
-		description: "Configure the pi buddy (on, off, align, place, header, config)",
+		description:
+			"Configure the pi buddy (on, off, align, place, header, config)",
 		getArgumentCompletions: (prefix) => completeCommand(prefix),
 		handler: (args, ctx) => handleCommand(controller, args, ctx),
 	});

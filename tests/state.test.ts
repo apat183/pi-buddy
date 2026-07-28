@@ -45,7 +45,11 @@ test("every state has a label and at least one eye frame", () => {
 		assert.ok(style.label.length > 0, `${state} needs a label`);
 		assert.ok(style.eyes.length > 0, `${state} needs eye frames`);
 		for (const eyes of style.eyes) {
-			assert.equal(eyes.length, 3, `${state} eye frame "${eyes}" must be 3 wide`);
+			assert.equal(
+				eyes.length,
+				3,
+				`${state} eye frame "${eyes}" must be 3 wide`,
+			);
 		}
 	}
 });

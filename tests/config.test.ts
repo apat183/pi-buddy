@@ -42,7 +42,10 @@ test("normalizeConfig rejects junk without throwing", () => {
 
 test("normalizeConfig drops unknown keys", () => {
 	const result = normalizeConfig({ align: "left", nonsense: true });
-	assert.deepEqual(Object.keys(result).sort(), Object.keys(DEFAULT_CONFIG).sort());
+	assert.deepEqual(
+		Object.keys(result).sort(),
+		Object.keys(DEFAULT_CONFIG).sort(),
+	);
 });
 
 test("a missing config file is not an error", () => {
@@ -74,7 +77,10 @@ test("save then load round-trips", () => {
 		};
 		assert.equal(saveConfig(config, file), undefined);
 		assert.deepEqual(loadConfig(file).config, config);
-		assert.ok(readFileSync(file, "utf8").endsWith("\n"), "file ends with newline");
+		assert.ok(
+			readFileSync(file, "utf8").endsWith("\n"),
+			"file ends with newline",
+		);
 	});
 });
 
@@ -87,5 +93,8 @@ test("configPath lives under the agent dir", () => {
 
 test("describeConfig summarises every setting", () => {
 	const summary = describeConfig(DEFAULT_CONFIG);
-	assert.equal(summary, "buddy on · align right · place below · header on · spinner on");
+	assert.equal(
+		summary,
+		"buddy on · align right · place below · header on · spinner on",
+	);
 });

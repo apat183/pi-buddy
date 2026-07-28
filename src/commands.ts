@@ -16,17 +16,49 @@ export const USAGE = [
 ].join("\n");
 
 const COMPLETIONS: AutocompleteItem[] = [
-	{ value: "config", label: "config", description: "interactive settings picker" },
+	{
+		value: "config",
+		label: "config",
+		description: "interactive settings picker",
+	},
 	{ value: "on", label: "on", description: "show the buddy" },
 	{ value: "off", label: "off", description: "hide the buddy" },
-	{ value: "align left", label: "align left", description: "hug the left edge" },
-	{ value: "align right", label: "align right", description: "hug the right edge" },
-	{ value: "place above", label: "place above", description: "above the editor" },
-	{ value: "place below", label: "place below", description: "below the editor" },
-	{ value: "header on", label: "header on", description: "custom launch header" },
-	{ value: "header off", label: "header off", description: "pi's default header" },
+	{
+		value: "align left",
+		label: "align left",
+		description: "hug the left edge",
+	},
+	{
+		value: "align right",
+		label: "align right",
+		description: "hug the right edge",
+	},
+	{
+		value: "place above",
+		label: "place above",
+		description: "above the editor",
+	},
+	{
+		value: "place below",
+		label: "place below",
+		description: "below the editor",
+	},
+	{
+		value: "header on",
+		label: "header on",
+		description: "custom launch header",
+	},
+	{
+		value: "header off",
+		label: "header off",
+		description: "pi's default header",
+	},
 	{ value: "spinner on", label: "spinner on", description: "π spinner frames" },
-	{ value: "spinner off", label: "spinner off", description: "pi's default spinner" },
+	{
+		value: "spinner off",
+		label: "spinner off",
+		description: "pi's default spinner",
+	},
 	{ value: "reset", label: "reset", description: "restore defaults" },
 ];
 
@@ -143,10 +175,12 @@ export function parseCommand(args: string): Outcome {
 	const [verb, value] = args.trim().toLowerCase().split(/\s+/);
 	if (!verb) return { kind: "show" };
 	const parser = COMMAND_PARSERS[verb];
-	return parser?.(value) ?? {
-		kind: "usage",
-		message: `Unknown option "${verb}".`,
-	};
+	return (
+		parser?.(value) ?? {
+			kind: "usage",
+			message: `Unknown option "${verb}".`,
+		}
+	);
 }
 
 const PICKER_DONE = "Done";

@@ -104,7 +104,10 @@ export class BuddyController {
 	// --- config ------------------------------------------------------------
 
 	/** Persist a config patch and re-apply it live. Returns an error string on write failure. */
-	update(ctx: ExtensionContext, patch: Partial<BuddyConfig>): string | undefined {
+	update(
+		ctx: ExtensionContext,
+		patch: Partial<BuddyConfig>,
+	): string | undefined {
 		this.config = { ...this.config, ...patch };
 		this.applyAll(ctx);
 		return saveConfig(this.config, this.file);
